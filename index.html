@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>My First Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <a href="#hero">Home</a>
+        <a href="#things-i-love">Things I Love</a>
+        <a href="#favorite-sport">Favorite Sport</a>
+    </nav>
+
+    <div id="hero">
+        <div class="hero-text">
+            <h1>My First Website</h1>
+            <p>I am learning HTML Course With Sprix</p>
+            <button>Start learning</button>
+            <a href="https://ww.gogal.come" class="link-btn">Open Website</a>
+        </div>
+        <img src="aa.jpg" alt="student learning program">
+    </div>
+
+    <section id="things-i-love">
+        <h2>Things I Love</h2>
+
+        <h3>Favorite videos</h3>
+        <button>See Videos</button>
+
+        <div class="cards-containar">
+            <div class="card" data-title="Football" data-description="I love playing and watching football, it's my favorite sport.">
+                <img src="boy.jpg" alt="boy play football">
+                <h3>Football</h3>
+                <p class="highlight">I love to watch football and ballet</p>
+                <button class="read-more">Read More</button>
+            </div>
+
+            <div class="card" data-title="Coding" data-description="I love programming. Building websites and apps is my passion.">
+                <img src="images.jpg" alt="coding">
+                <h3>Coding</h3>
+                <p>I am listening to the construction of web pages</p>
+                <button class="read-more">Read More</button>
+            </div>
+
+            <div class="card" data-title="Reading" data-description="I love reading useful books and learning new ideas every day.">
+                <img src="reading.jpg" alt="reading">
+                <h3>Reading</h3>
+                <p>I enjoy reading useful books and learning new ideas</p>
+                <button class="read-more">Read More</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="favorite-sport">
+        <h3>Your Favorite Sport</h3>
+        <form>
+            <label for="name">Your name</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label for="sport">Your Favorite sport</label>
+            <input type="text" id="sport" placeholder="Enter your favorite sport">
+
+            <button type="submit">Submit</button>
+        </form>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <img id="modalImage" src="" alt="">
+            <h3 id="modalTitle"></h3>
+            <p id="modalDescription"></p>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDescription = document.getElementById('modalDescription');
+        const modalClose = document.getElementById('modalClose');
+
+        function openModal(card) {
+            const img = card.querySelector('img');
+            modalImage.src = img.src;
+            modalImage.alt = img.alt;
+            modalTitle.textContent = card.dataset.title;
+            modalDescription.textContent = card.dataset.description;
+            modalOverlay.classList.add('active');
+        }
+
+        cards.forEach(card => {
+            const img = card.querySelector('img');
+            const readMoreBtn = card.querySelector('.read-more');
+
+            img.addEventListener('click', () => openModal(card));
+            readMoreBtn.addEventListener('click', () => openModal(card));
+        });
+
+        modalClose.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
